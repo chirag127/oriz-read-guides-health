@@ -21,8 +21,8 @@ generated:
 - fumadocs-mdx 16.1.1 uses the macro API: the collection is `lib/collection.ts` (`defineCollections` from
   `fumadocs-mdx/macro`, `async: false`). Global MDX plugins live in `source.config.ts`. There is no `.source/`
   folder and no `fumadocs-mdx` CLI in this version.
-- Shell, SEO, consent and ads come from the vendored oriz-kit tarballs in `vendor/` (`file:` dependencies):
-  layout 0.2.1, ads 0.2.0, consent 0.2.0, seo 0.2.0 (kit commit fd0c162). Layout 0.2.1 collapses the desktop
+- Shell, SEO and ads came from the vendored oriz-kit tarballs in `vendor/` (`file:` dependencies):
+  layout 0.2.1, ads 0.2.0, seo 0.2.0 (kit commit fd0c162). The consent banner is gone (see Analytics below). Layout 0.2.1 collapses the desktop
   sidebar to a 56 px rail that peeks a 256 px overlay on hover or focus, keeps the header search label on
   one line from md up, and loads Base UI tooltips in their own chunk.
 - Delete `.next` before a build after a kit upgrade; a stale cache keeps old CSS.
@@ -82,3 +82,11 @@ generated:
   Remark plugins (mermaid, hub links, glossary) run through `markdown.processor: unified(...)` in `astro.config.mjs`.
 - Commands: `npm run typecheck`, `lint`, `test`, `build`, `check:files`. Install needs the `@astrojs/language-server` override in `package.json`.
 - Not yet ported: Pagefind search, ad slots, the 300 KB JS budget script.
+
+## Analytics (2026-12-20)
+
+- Owner decision: Cloudflare Web Analytics only, added at deploy time by oriz-site `scripts/deploy.mjs`.
+  The site loads no analytics itself. No GA4, Clarity or PostHog, and no consent or cookie banner.
+  Cloudflare Web Analytics is anonymous and sets no cookies.
+- `scripts/check-trackers.ts` runs after `astro build` and fails if `out/` has `googletagmanager`, `gtag(`,
+  `data-consent`, `ConsentBanner`, `clarity.ms` or `posthog`. `tests/unit/no-trackers.test.ts` guards `src/`.

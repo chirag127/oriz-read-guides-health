@@ -14,7 +14,7 @@ Read `okf/index.md` first for content rules, layout and commands.
 ## Stack
 
 - Next.js 16.5.1 static export (`output: 'export'`, `trailingSlash: true`, `basePath: '/blog/health'`).
-- MDX via `@astrojs/mdx` with local remark plugins (Mermaid, glossary popovers, hub links, `<NotAdvice>` metadata). Shell from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to oriz-kit); consent and ads still vendored.
+- MDX via `@astrojs/mdx` with local remark plugins (Mermaid, glossary popovers, hub links, `<NotAdvice>` metadata). Shell from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to oriz-kit); ads still vendored. No consent banner and no GA4, Clarity or PostHog; Cloudflare Web Analytics is added at deploy time (owner decision 2026-12-20).
 - Pagefind search indexed into `out/pagefind/`.
 - Assets-only Cloudflare Worker (`wrangler.jsonc`, `assets.base_path: "/blog/health"`, `not_found_handling: "404-page"`, `run_worker_first: false`, file count limit < 19,000).
 

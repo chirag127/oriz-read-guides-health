@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-files.ts",
+    "build": "astro build && node scripts/check-files.ts && node scripts/check-trackers.ts",
     "preview": "astro preview",
     "typecheck": "astro check",
     "lint": "biome check .",
@@ -26,7 +26,6 @@
     "@astrojs/mdx": "^6.0.3",
     "@astrojs/react": "^7.1.10",
     "@chirag127/ads": "file:./vendor/chirag127-ads-0.2.0.tgz",
-    "@chirag127/consent": "file:./vendor/chirag127-consent-0.2.0.tgz",
     "@chirag127/oriz-design": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
     "@chirag127/oriz-shell": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@tailwindcss/typography": "0.5.20",

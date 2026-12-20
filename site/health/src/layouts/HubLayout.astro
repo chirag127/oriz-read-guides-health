@@ -1,7 +1,6 @@
 ---
 import '@/styles/global.css';
 import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
-import Consent from '@/components/Consent';
 import HubSidebar from '@/components/HubSidebar.astro';
 import { categoryLinks, headerNav, moreLinks } from '@/lib/nav';
 import { hubHref, PRIVACY_URL, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
@@ -56,5 +55,4 @@ const guide = {
     <HubSidebar toc={toc} />
     <div class="min-w-0 flex-1"><slot /></div>
   </div>
-  <Consent slot="body-end" client:idle />
 </GuideLayout>

@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-trackers.ts",
     "preview": "astro preview",
     "typecheck": "astro check",
     "lint": "biome check .",
