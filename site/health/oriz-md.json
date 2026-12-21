@@ -1,0 +1,23 @@
+{
+  "topic": "health",
+  "name": "Health",
+  "summary": "Healthcare access and costs, mental health, nutrition and fitness.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "info",
+    "TIP": "tip",
+    "WARNING": "warning"
+  },
+  "notAdvice": {
+    "true": "<NotAdvice kind=\"medical\" />",
+    "medical-legal": "<NotAdvice kind=\"medical-legal\" />"
+  },
+  "crisisBox": {
+    "IN": [
+      "**If you are in danger now, get help now**",
+      "",
+      "- Emergency: call [112](tel:112) or go to the nearest hospital emergency department.",
+      "- Tele-MANAS (free, any time, many languages): [14416](tel:14416) or [1-800-891-4416](tel:18008914416)."
+    ]
+  }
+}

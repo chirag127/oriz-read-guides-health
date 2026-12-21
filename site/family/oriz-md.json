@@ -1,0 +1,12 @@
+{
+  "topic": "family",
+  "name": "Family",
+  "summary": "Family money, pregnancy and babies, kids, marriage and senior care.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "info",
+    "TIP": "tip",
+    "WARNING": "warning",
+    "IMPORTANT": "not-advice"
+  }
+}
