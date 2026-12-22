@@ -1,31 +1,32 @@
 # Oriz Health: agent instructions
 
-Static blog hub for `oriz.in/blog/health/` (Health, fitness and wellbeing for India). YMYL hub: every post cites primary sources, shows a not-advice box and a last-checked date, and turns ads off when `sensitive: true`.
-
-Read `okf/index.md` first for content rules, layout and commands.
-
-## Location
-
-- This repo (`chirag127/oriz-blog-health`) is a Git submodule of the blog umbrella `chirag127/oriz-guides`, at `hubs/oriz-blog-health/`.
-- `chirag127/oriz-guides` is itself the `guides/` submodule of the top umbrella `chirag127/oriz-root` (home site, with `apps/` = `oriz-apps`, `guides/` = `oriz-guides`, `kit/` = `oriz-kit`).
-- Shared blog assets (the `/blog/` index page, `/blog/rss.xml`, redirect list builder, cross-hub checks, taxonomy and blog rules, new-hub template) live in `oriz-guides`, not here.
-- The hub builds on its own: it uses no relative paths outside this folder. Kit packages come from the tarballs in `vendor/`.
-
-## Stack
-
-- Next.js 16.5.1 static export (`output: 'export'`, `trailingSlash: true`, `basePath: '/blog/health'`).
-- MDX via `@astrojs/mdx` with local remark plugins (Mermaid, glossary popovers, hub links, `<NotAdvice>` metadata). Shell from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to oriz-kit); ads still vendored. No consent banner and no GA4, Clarity or PostHog; Cloudflare Web Analytics is added at deploy time (owner decision 2026-12-20).
-- Pagefind search indexed into `out/pagefind/`.
-- Assets-only Cloudflare Worker (`wrangler.jsonc`, `assets.base_path: "/blog/health"`, `not_found_handling: "404-page"`, `run_worker_first: false`, file count limit < 19,000).
-
 ## Commands
 
-| Job | Command |
-| --- | --- |
-| Type-check | `npm run typecheck` |
-| Lint and format | `npm run lint` / `npm run format` |
-| Unit tests | `npm test` |
-| Build, Pagefind and file-count check | `npm run build` |
-| JS budget (300 KB gzip/page) | `npm run check:budget` |
-| Local preview | `npm run preview` |
-| Deploy | `npm run deploy` |
+Run in `.`; commands come from `package.json`.
+
+- Install: `pnpm install`.
+- dev: `pnpm run dev`.
+- build: `pnpm run build`.
+- typecheck: `pnpm run typecheck`.
+- check: `pnpm run check`.
+- lint: `pnpm run lint`.
+- test: `pnpm run test`.
+- check:budget: `pnpm run check:budget`.
+- preview: `pnpm run preview`.
+
+## Ownership
+
+- This scope is `subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-health/site/health` inside the ORIZ family.
+- Repository knowledge: [okf/index.md](../../okf/index.md).
+- Family instructions: [oriz-site AGENTS.md](../../../../../../../../AGENTS.md).
+- Workspace standards: [C:/ws/AGENTS.md](../../../../../../../../../../../../AGENTS.md).
+- Parent bundle: [okf/index.md](../../okf/index.md).
+- Parent instructions: [AGENTS.md](../../../../AGENTS.md).
+- Put implementation details and review lessons in the owning repository bundle. Work in the child first, then update parent Git pointers bottom-up.
+
+## Rules
+
+- Keep content in the owning area or site package. Family-wide feeds, taxonomy, and cross-hub rules belong to oriz-read-guides.
+- Cite dated primary sources for money, health, government, and legal claims. Do not fabricate authors, checks, or data.
+- Use the shared shell. Keep URL prefixes, canonicals, sitemaps, and redirects consistent with the umbrella route table.
+- Keep credentials out of tracked files. Preserve existing child work. Do not create CLAUDE.md or log.md.
