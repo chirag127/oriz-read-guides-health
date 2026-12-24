@@ -6,19 +6,19 @@ type CalloutType = 'not-advice' | 'tip' | 'warning' | 'info';
 const STYLES: Record<CalloutType, { label: string; className: string }> = {
   'not-advice': {
     label: 'Please note',
-    className: 'border-amber-500/60 bg-amber-50 text-amber-950 dark:bg-amber-950/30 dark:text-amber-50',
+    className: 'border-border bg-muted text-foreground',
   },
   tip: {
     label: 'Tip',
-    className: 'border-emerald-500/60 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-50',
+    className: 'border-border bg-muted text-foreground',
   },
   warning: {
     label: 'Warning',
-    className: 'border-red-500/60 bg-red-50 text-red-950 dark:bg-red-950/30 dark:text-red-50',
+    className: 'border-destructive bg-card text-foreground',
   },
   info: {
     label: 'Note',
-    className: 'border-sky-500/60 bg-sky-50 text-sky-950 dark:bg-sky-950/30 dark:text-sky-50',
+    className: 'border-border bg-muted text-foreground',
   },
 };
 

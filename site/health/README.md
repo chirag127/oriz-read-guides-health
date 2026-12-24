@@ -4,14 +4,20 @@ Static blog hub for <https://oriz.in/blog/health/>: sourced guides on health, fi
 
 ## Where this repo lives
 
-- Repo: `chirag127/oriz-blog-health`.
-- It is a Git submodule of the blog umbrella `chirag127/oriz-guides`, at `hubs/oriz-blog-health/`.
-- `oriz-guides` is the `guides/` submodule of the top umbrella `chirag127/oriz-root` (home site, with `apps/` = `oriz-apps`, `guides/` = `oriz-guides`, `kit/` = `oriz-kit`).
-- Shared blog assets (blog index, RSS, redirects, cross-hub checks, taxonomy) live in `oriz-guides`.
+- This site is `site/health` in the `oriz-read-guides-health` repository.
+- The repository is under `subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-health` in the `oriz-site` checkout.
+- Shared blog assets (blog index, RSS, redirects, cross-hub checks, taxonomy) belong to the `oriz-read-guides` umbrella.
 
 ## Stack
 
-Next.js static export with build-time MDX, the `oriz-kit` shell (vendored tarballs in `vendor/`), Pagefind search, and an assets-only Cloudflare Worker.
+Astro with React components and build-time MDX, the shared Oriz Kit design/shell packages, and static Cloudflare Worker assets.
+
+## Local setup
+
+Use Node.js 22.14.0 or newer. Run the commands below from this directory.
+Keep the surrounding `oriz-site` checkout: `package.json` resolves the design and shell packages from `subs/oriz-misc/subs/oriz-kit/packages/`, outside this repository. Prepare those packages using the Kit's own build instructions before building this site. Copying this site directory alone does not provide those dependencies. The ads dependency separately uses its declared archive in `vendor/`.
+
+The dev, typecheck, test and build scripts invoke `../../scripts/oriz-md.mjs mdx` before Astro or Vitest. Edit the Markdown guide sources rather than generated MDX.
 
 ## Commands
 
@@ -25,8 +31,8 @@ pnpm check:budget
 pnpm preview
 ```
 
-Agent rules: `AGENTS.md`. Knowledge notes: `okf/index.md`.
+Agent rules: [AGENTS.md](AGENTS.md). Repository knowledge: [okf/index.md](../../okf/index.md).
 
 ## License
 
-AGPL-3.0-or-later
+MIT

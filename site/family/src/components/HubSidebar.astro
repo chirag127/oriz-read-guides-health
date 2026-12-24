@@ -14,7 +14,7 @@ const here = Astro.url.pathname;
 ---
 <Button type="button" variant="outline" id="hub-drawer-open" className="mb-4 self-start lg:hidden" aria-controls="hub-side" aria-expanded="false">Topics</Button>
 <div id="hub-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="hub-side" aria-label="Family hub navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-72 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<aside id="hub-side" aria-label="Family hub navigation" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 transition-transform motion-reduce:transition-none lg:static lg:z-auto lg:w-56 lg:shrink-0 lg:translate-x-0 lg:self-start lg:bg-transparent lg:p-3">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
     <Button type="button" variant="outline" size="sm" id="hub-drawer-close">Close</Button>
@@ -25,17 +25,17 @@ const here = Astro.url.pathname;
       const open = c.slug === category;
       return (
         <details class="group mb-1" open={open}>
-          <summary class="cursor-pointer rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted">{c.title}</summary>
+          <summary class="min-h-11 cursor-pointer rounded-md px-2 py-2.5 text-sm font-medium hover:bg-muted lg:min-h-9 lg:py-1.5">{c.title}</summary>
           <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
-            <li><a href={href(listingRoute(c.slug))} aria-current={here === href(listingRoute(c.slug)) ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', here === href(listingRoute(c.slug)) && 'bg-primary text-primary-foreground hover:bg-primary']}>All in {c.title.toLowerCase()}</a></li>
+            <li><a href={href(listingRoute(c.slug))} aria-current={here === href(listingRoute(c.slug)) ? 'page' : undefined} class:list={['block min-h-11 rounded-md px-2 py-2.5 text-sm hover:bg-muted lg:min-h-9 lg:py-1.5', here === href(listingRoute(c.slug)) && 'bg-muted font-medium']}>All in {c.title.toLowerCase()}</a></li>
             {c.subcategories.map((s) => {
               const count = counts.get(`${c.slug}/${s.slug}`) ?? 0;
               const link = href(listingRoute(c.slug, s.slug));
               return (
                 <li>
-                  <a href={link} aria-current={here === link ? 'page' : undefined} class:list={['flex items-center justify-between gap-2 rounded-md px-2 py-1 text-sm hover:bg-muted', here === link && 'bg-primary text-primary-foreground hover:bg-primary']}>
-                    <span>{s.title}</span>
-                    {count > 0 && <span class="text-xs opacity-70">{count}</span>}
+                  <a href={link} aria-current={here === link ? 'page' : undefined} class:list={['flex min-h-11 items-center justify-between gap-2 rounded-md px-2 py-2.5 text-sm hover:bg-muted lg:min-h-9 lg:py-1.5', here === link && 'bg-muted font-medium']}>
+                    <span class="min-w-0">{s.title}</span>
+                    {count > 0 && <span class="shrink-0 text-xs tabular-nums text-muted-foreground">{count}</span>}
                   </a>
                 </li>
               );
@@ -50,10 +50,33 @@ const here = Astro.url.pathname;
 <script is:inline>
   (function () {
     var side = document.getElementById('hub-side'), bd = document.getElementById('hub-backdrop'), o = document.getElementById('hub-drawer-open'), c = document.getElementById('hub-drawer-close')
-    if (!side || !o) return
-    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
+    if (!side || !bd || !o || !c) return
+    var desktop = window.matchMedia('(min-width: 64rem)'), opened = false
+    function set(v, restoreFocus) {
+      opened = v && !desktop.matches
+      side.classList.toggle('-translate-x-full', !opened)
+      bd.classList.toggle('hidden', !opened)
+      o.setAttribute('aria-expanded', String(opened))
+      side.inert = !desktop.matches && !opened
+      if (opened) c.focus()
+      else if (restoreFocus) o.focus()
+    }
     o.addEventListener('click', function () { set(true) })
-    c.addEventListener('click', function () { set(false) })
-    bd.addEventListener('click', function () { set(false) })
+    c.addEventListener('click', function () { set(false, true) })
+    bd.addEventListener('click', function () { set(false, true) })
+    document.addEventListener('keydown', function (event) {
+      if (!opened) return
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        set(false, true)
+      } else if (event.key === 'Tab') {
+        var items = Array.from(side.querySelectorAll('a[href], button, summary')).filter(function (item) { return item.getClientRects().length > 0 })
+        var first = items[0], last = items[items.length - 1]
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+      }
+    })
+    desktop.addEventListener('change', function () { set(false) })
+    set(false)
   })()
 </script>

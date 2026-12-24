@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: "oriz-read-guides-health knowledge"
 description: "Repository scope, commands, and navigation for oriz-read-guides-health within the ORIZ site family."
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # oriz-read-guides-health knowledge

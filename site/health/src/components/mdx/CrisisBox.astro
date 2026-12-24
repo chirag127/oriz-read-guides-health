@@ -8,7 +8,7 @@ const { region = 'IN' } = Astro.props;
 ---
 
 {region === 'IN' && (
-  <Alert role="note" aria-label="Crisis support" className="not-prose my-6 border-2 border-red-400 bg-red-50 p-4 text-red-950 dark:border-red-700 dark:bg-red-950/40 dark:text-red-50">
+  <Alert role="note" aria-label="Crisis support" className="not-prose my-6 border-2 border-destructive bg-background p-4 text-foreground">
     <AlertTitle className="text-base font-semibold">If you are in danger now, get help now</AlertTitle>
     <AlertDescription className="text-inherit">
       <ul class="mt-2 mb-0 list-disc space-y-1 pl-5 text-sm">

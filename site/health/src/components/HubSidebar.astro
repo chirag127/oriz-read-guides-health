@@ -11,14 +11,14 @@ const { toc = [] } = Astro.props;
 const posts = getAllPosts();
 const here = Astro.url.pathname;
 const openBtn = buttonVariants({ variant: 'outline', className: 'mb-4 lg:hidden' });
-const closeBtn = buttonVariants({ variant: 'outline', size: 'sm' });
+const closeBtn = buttonVariants({ variant: 'ghost', className: 'min-h-11' });
 const countBy = (cat: string, sub?: string) =>
   posts.filter((p) => p.category === cat && (!sub || p.subcategory === sub)).length;
 ---
 
 <button type="button" id="hub-drawer-open" class={openBtn} aria-controls="hub-side" aria-expanded="false">Topics and contents</button>
 <div id="hub-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="hub-side" aria-label="Health navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<aside id="hub-side" aria-label="Health navigation" class="invisible fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 transition-transform motion-reduce:transition-none lg:visible lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:border-r lg:pr-6">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
     <button type="button" id="hub-drawer-close" class={closeBtn}>Close</button>
@@ -27,25 +27,25 @@ const countBy = (cat: string, sub?: string) =>
     <nav aria-label="On this page" class="mb-5">
       <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
       <ul class="grid gap-1">
-        {toc.map((t) => <li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>)}
+        {toc.map((t) => <li><a href={`#${t.id}`} class="flex min-h-11 items-center rounded-md px-2 py-1.5 text-sm break-words hover:bg-muted lg:min-h-9">{t.label}</a></li>)}
       </ul>
     </nav>
   )}
   <nav aria-label="Health topics">
-    <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground"><a href={hubHref('/')} class="hover:underline">All guides</a></p>
+    <p class="mb-2 text-sm font-semibold"><a href={hubHref('/')} class="flex min-h-11 items-center rounded-md px-2 text-muted-foreground hover:bg-muted hover:text-foreground lg:min-h-9">All guides</a></p>
     {CATEGORIES.map((c) => {
       const base = hubHref(categoryPath(c.slug));
       const open = here.startsWith(base) || posts.some((p) => here === hubHref(`/${p.slug}/`) && p.category === c.slug);
       return (
         <details class="group mb-1" open={open}>
-          <summary class="cursor-pointer rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted">{c.title} <span class="text-muted-foreground">({countBy(c.slug)})</span></summary>
+          <summary class="min-h-11 cursor-pointer rounded-md px-2 py-2 text-sm font-medium break-words hover:bg-muted lg:min-h-9">{c.title} <span class="text-muted-foreground">({countBy(c.slug)})</span></summary>
           <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
-            <li><a href={base} aria-current={here === base ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', here === base && 'bg-primary text-primary-foreground hover:bg-primary']}>All {c.title.toLowerCase()}</a></li>
+            <li><a href={base} aria-current={here === base ? 'page' : undefined} class:list={['flex min-h-11 items-center rounded-md px-2 py-1.5 text-sm break-words hover:bg-muted lg:min-h-9', here === base && 'bg-muted font-medium']}>All {c.title.toLowerCase()}</a></li>
             {c.subcategories.map((s) => {
               const href = hubHref(subcategoryPath(c.slug, s.slug));
               const n = countBy(c.slug, s.slug);
               return (
-                <li><a href={href} aria-current={here === href ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', here === href && 'bg-primary text-primary-foreground hover:bg-primary']}>{s.title}{n > 0 && <span class="text-muted-foreground"> ({n})</span>}</a></li>
+                <li><a href={href} aria-current={here === href ? 'page' : undefined} class:list={['block min-h-11 rounded-md px-2 py-2 text-sm break-words hover:bg-muted lg:min-h-9', here === href && 'bg-muted font-medium']}>{s.title}{n > 0 && <span class="text-muted-foreground"> ({n})</span>}</a></li>
               );
             })}
           </ul>
@@ -57,11 +57,29 @@ const countBy = (cat: string, sub?: string) =>
 <script is:inline>
   (function () {
     var side = document.getElementById('hub-side'), bd = document.getElementById('hub-backdrop'), o = document.getElementById('hub-drawer-open'), c = document.getElementById('hub-drawer-close')
-    if (!side || !o) return
-    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
+    if (!side || !bd || !o || !c) return
+    var desktop = window.matchMedia('(min-width: 64rem)')
+    function set(v, restore) {
+      side.classList.toggle('-translate-x-full', !v)
+      side.classList.toggle('invisible', !v)
+      bd.classList.toggle('hidden', !v)
+      o.setAttribute('aria-expanded', String(v))
+      if (v) c.focus()
+      else if (restore && !desktop.matches) o.focus()
+    }
     o.addEventListener('click', function () { set(true) })
-    c.addEventListener('click', function () { set(false) })
-    bd.addEventListener('click', function () { set(false) })
-    side.querySelectorAll('nav:first-of-type a').forEach(function (a) { a.addEventListener('click', function () { set(false) }) })
+    c.addEventListener('click', function () { set(false, true) })
+    bd.addEventListener('click', function () { set(false, true) })
+    side.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false, true) }) })
+    document.addEventListener('keydown', function (event) {
+      if (desktop.matches || o.getAttribute('aria-expanded') !== 'true') return
+      if (event.key === 'Escape') { set(false, true); return }
+      if (event.key !== 'Tab') return
+      var items = Array.from(side.querySelectorAll('button, a, summary')).filter(function (el) { return el.getClientRects().length > 0 })
+      var first = items[0], last = items[items.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    })
+    desktop.addEventListener('change', function () { set(false) })
   })()
 </script>

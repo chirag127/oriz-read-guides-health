@@ -28,7 +28,7 @@ const grid = '[grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)
   <p class="mt-3 text-lg text-muted-foreground">{HUB.tagline}</p>
   <div class="mt-6">
     <Label htmlFor="guide-filter" className="sr-only">Filter guides</Label>
-    <Input id="guide-filter" type="search" placeholder="Filter guides, for example nominee or passport" className="h-11" />
+    <Input id="guide-filter" name="guide-filter" type="search" autoComplete="off" placeholder="Filter guides, for example nominee or passport…" className="h-11" />
   </div>
 
   {pillars.length > 0 && (
@@ -46,9 +46,9 @@ const grid = '[grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)
       {CATEGORIES.map((category) => {
         const count = counts.get(category.slug) ?? 0;
         return (
-          <li>
-            <a href={`${BASE_PATH}${listingRoute(category.slug)}`} class="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-ring">
-              <Card className="h-full transition-colors hover:bg-muted">
+          <li class="min-w-0">
+            <a href={`${BASE_PATH}${listingRoute(category.slug)}`} class="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+              <Card className="h-full min-w-0 transition-colors hover:bg-muted motion-reduce:transition-none">
                 <CardHeader>
                   <CardTitle><h3 class="text-lg font-semibold">{category.title}</h3></CardTitle>
                   <CardDescription>{category.description}</CardDescription>
@@ -68,7 +68,7 @@ const grid = '[grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)
       {newest.map((post) => <PostCard post={post} />)}
     </ul>
   </section>
-  <p id="guide-empty" hidden class="mt-6 text-muted-foreground">No guides match.</p>
+  <p id="guide-empty" hidden role="status" class="mt-6 text-muted-foreground">No guides match.</p>
 </HubLayout>
 <script is:inline>
   (function () {

@@ -7,9 +7,9 @@ interface Props {
 }
 const { type = 'info', title } = Astro.props;
 const STYLE = {
-  info: { box: 'border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-50', label: 'Note' },
-  tip: { box: 'border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-50', label: 'Tip' },
-  warning: { box: 'border-amber-400 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-50', label: 'Warning' },
+  info: { box: 'border-border bg-muted text-foreground', label: 'Note' },
+  tip: { box: 'border-border bg-muted text-foreground', label: 'Tip' },
+  warning: { box: 'border-l-4 border-foreground bg-muted text-foreground', label: 'Warning' },
 };
 const style = STYLE[type];
 ---

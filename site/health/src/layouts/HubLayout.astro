@@ -51,7 +51,7 @@ const guide = {
 >
   <link slot="head" rel="icon" type="image/svg+xml" href={hubHref('/favicon.svg')} />
   <meta slot="head" property="og:image" content={`${SITE_URL}og-default.png`} />
-  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+  <div class="flex w-full min-w-0 flex-col lg:flex-row lg:gap-8">
     <HubSidebar toc={toc} />
     <div class="min-w-0 flex-1"><slot /></div>
   </div>

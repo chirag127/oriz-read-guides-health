@@ -29,7 +29,7 @@ const segments = (Astro.params.slug ?? '').split('/').filter(Boolean);
 const route = resolveHubRoute(segments);
 if (!route) throw new Error(`No route for ${segments.join('/')}`);
 const all = getAllPosts();
-const pill = buttonVariants({ variant: 'outline', size: 'sm', className: 'rounded-full' });
+const pill = buttonVariants({ variant: 'ghost', className: 'min-h-11 max-w-full rounded-md whitespace-normal text-left' });
 const home = { label: 'Health', href: hubHref('/') };
 
 let post;

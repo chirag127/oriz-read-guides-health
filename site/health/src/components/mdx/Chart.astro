@@ -27,14 +27,14 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
   <CardContent>
     <div role="img" aria-label={`Bar chart: ${title}`} class="grid gap-2">
       {rows.map((row) => (
-        <div class="grid grid-cols-[minmax(6rem,10rem)_1fr_auto] items-center gap-3 text-sm">
-          <span>{row.label}</span>
+        <div class="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[minmax(6rem,10rem)_minmax(0,1fr)_auto]">
+          <span class="col-span-2 break-words sm:col-span-1">{row.label}</span>
           <span class="block h-4 rounded-r bg-muted"><span class="block h-4 rounded-r bg-primary" style={`width:${Math.max(1, (row.value / max) * 100)}%`}></span></span>
           <span class="tabular-nums">{fmt(row.value)}</span>
         </div>
       ))}
     </div>
-    <details class="text-sm">
+    <details class="min-w-0 overflow-x-auto text-sm">
       <summary class="cursor-pointer text-muted-foreground">Show the numbers</summary>
       <table class="mt-2 w-full border-collapse text-left">
         <thead><tr class="border-b"><th class="py-1 pr-4 font-medium">Item</th><th class="py-1 font-medium">Value{unit ? ` (${unit})` : ''}</th></tr></thead>
@@ -43,6 +43,6 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
         </tbody>
       </table>
     </details>
-    {source && <p class="m-0 text-xs text-muted-foreground">Source: {source}</p>}
+    {source && <p class="m-0 text-xs break-words text-muted-foreground">Source: {source}</p>}
   </CardContent>
 </Card>

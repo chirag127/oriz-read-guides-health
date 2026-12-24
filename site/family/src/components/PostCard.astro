@@ -12,9 +12,9 @@ const { post } = Astro.props;
 const sub = findSubcategory(post.category, post.subcategory);
 const q = `${post.title} ${post.description} ${sub?.title ?? ''} ${post.tags.join(' ')}`.toLowerCase();
 ---
-<li data-q={q}>
-  <a href={`${BASE_PATH}${postRoute(post.slug)}`} class="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-ring">
-    <Card className="h-full transition-colors hover:bg-muted">
+<li data-q={q} class="min-w-0">
+  <a href={`${BASE_PATH}${postRoute(post.slug)}`} class="block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+    <Card className="h-full min-w-0 transition-colors hover:bg-muted motion-reduce:transition-none">
       <CardHeader>
         <div class="flex flex-wrap items-center gap-2">
           <Badge variant={post.type === 'pillar' ? 'default' : 'secondary'}>{post.type === 'pillar' ? 'Complete guide' : 'Guide'}</Badge>

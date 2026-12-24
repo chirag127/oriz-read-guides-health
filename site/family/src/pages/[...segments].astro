@@ -1,5 +1,4 @@
 ---
-import { badgeVariants } from '@chirag127/oriz-shell/ui/badge';
 import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 import { render } from 'astro:content';
 import { readFileSync } from 'node:fs';
@@ -142,7 +141,7 @@ const components = { Callout, Chart, GlossaryTerm, Mermaid, ToolLink, table: Tab
             </ul>
           </details>
         )}
-        <div class="prose prose-neutral dark:prose-invert max-w-none">
+        <div class="oriz-reading prose prose-neutral dark:prose-invert max-w-[70ch]">
           <Content components={components} />
         </div>
       </article>
@@ -164,7 +163,7 @@ const components = { Callout, Chart, GlossaryTerm, Mermaid, ToolLink, table: Tab
       {!listing.sub && (
         <ul class="mt-6 flex list-none flex-wrap gap-2 p-0">
           {listing.cat.subcategories.map((s) => (
-            <li><a href={base(listingRoute(listing.cat.slug, s.slug))} class={badgeVariants({ variant: 'outline' }) + ' h-auto px-3 py-1 text-sm'}>{s.title}</a></li>
+            <li class="min-w-0"><a href={base(listingRoute(listing.cat.slug, s.slug))} class="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-muted">{s.title}</a></li>
           ))}
         </ul>
       )}
@@ -179,9 +178,9 @@ const components = { Callout, Chart, GlossaryTerm, Mermaid, ToolLink, table: Tab
         <nav aria-label="Pagination" class="mt-8 flex flex-wrap items-center gap-2">
           {Array.from({ length: props.totalPages }, (_, i) => i + 1).map((n) =>
             n === props.page ? (
-              <span aria-current="page" class={buttonVariants({ variant: 'default', size: 'icon' })}>{n}</span>
+              <span aria-current="page" class={buttonVariants({ variant: 'ghost', size: 'icon' }) + ' min-h-11 min-w-11 bg-muted'}>{n}</span>
             ) : (
-              <a href={pageHref(n)} class={buttonVariants({ variant: 'outline', size: 'icon' })}>{n}</a>
+              <a href={pageHref(n)} class={buttonVariants({ variant: 'ghost', size: 'icon' }) + ' min-h-11 min-w-11'}>{n}</a>
             ),
           )}
         </nav>

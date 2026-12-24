@@ -9,8 +9,8 @@ interface Props {
   pages: number;
 }
 const { base, page, pages } = Astro.props;
-const outline = buttonVariants({ variant: 'outline' });
-const current = buttonVariants({ variant: 'secondary', className: 'font-semibold' });
+const outline = buttonVariants({ variant: 'ghost', className: 'min-h-11 min-w-11 rounded-md' });
+const current = buttonVariants({ variant: 'secondary', className: 'min-h-11 min-w-11 rounded-md font-semibold' });
 ---
 
 {pages > 1 && (

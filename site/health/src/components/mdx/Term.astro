@@ -10,4 +10,4 @@ const popoverId = `term-${id}`;
 const trigger = buttonVariants({ variant: 'link', className: 'h-auto cursor-help p-0 text-[length:inherit] font-[inherit] text-inherit underline decoration-dotted underline-offset-4 hover:decoration-solid' });
 ---
 
-<button type="button" popovertarget={popoverId} class={trigger}><slot /></button><span id={popoverId} popover="auto" role="note" class="m-auto max-w-sm rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg"><strong class="block">{title}</strong><span class="mt-1 block">{definition}</span></span>
+<button type="button" popovertarget={popoverId} class={trigger}><slot /></button><span id={popoverId} popover="auto" role="note" class="health-term-popover m-auto max-h-[calc(100svh-2rem)] w-[calc(100vw-2rem)] max-w-sm overflow-y-auto overscroll-contain rounded-lg border bg-popover p-4 text-sm break-words text-popover-foreground shadow-lg"><strong class="block">{title}</strong><span class="mt-1 block">{definition}</span></span>
