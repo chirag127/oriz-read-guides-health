@@ -38,7 +38,14 @@ export function ChartDrawing({ spec }: { readonly spec: ChartSpec }) {
             tickFormatter={(v: string) => String(v).split(' (')[0] ?? v}
           />
           <YAxis tick={axis} tickFormatter={short} width={48} />
-          <Tooltip formatter={tooltipFormatter} contentStyle={{ color: '#111' }} />
+          <Tooltip
+            formatter={tooltipFormatter}
+            contentStyle={{
+              color: 'var(--popover-foreground)',
+              backgroundColor: 'var(--popover)',
+              borderColor: 'var(--border)',
+            }}
+          />
           <Legend />
           {spec.series.map((s, i) => (
             <Bar key={s.key} dataKey={s.key} name={s.label} fill={COLORS[i % COLORS.length]} />
@@ -49,7 +56,14 @@ export function ChartDrawing({ spec }: { readonly spec: ChartSpec }) {
           <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
           <XAxis dataKey={spec.xKey} tick={axis} />
           <YAxis tick={axis} tickFormatter={short} width={48} />
-          <Tooltip formatter={tooltipFormatter} contentStyle={{ color: '#111' }} />
+          <Tooltip
+            formatter={tooltipFormatter}
+            contentStyle={{
+              color: 'var(--popover-foreground)',
+              backgroundColor: 'var(--popover)',
+              borderColor: 'var(--border)',
+            }}
+          />
           <Legend />
           {spec.series.map((s, i) => (
             <Line
