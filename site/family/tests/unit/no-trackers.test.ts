@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 // Owner decision 2026-12-20: Cloudflare Web Analytics only (added at deploy time), no GA4, Clarity or
 // PostHog, and no consent or cookie banner. The built-output check is scripts/check-trackers.ts.
 const ROOT = process.cwd();
-const BANNED = /@chirag127\/consent|ConsentBanner|googletagmanager|gtag\(|GA4|CLARITY|POSTHOG/i;
+const BANNED = /@chirag127\/(?:oriz-)?consent|ConsentBanner|googletagmanager|gtag\(|GA4|CLARITY|POSTHOG/i;
 
 function sourceFiles(dir: string): string[] {
   const files: string[] = [];
@@ -25,6 +25,7 @@ describe('no trackers or consent banner', () => {
     };
     const deps = { ...pkg.dependencies, ...pkg.devDependencies };
     expect(Object.keys(deps)).not.toContain('@chirag127/consent');
+    expect(Object.keys(deps)).not.toContain('@chirag127/oriz-consent');
   });
 
   it('has no banner or tracker code in src/', () => {

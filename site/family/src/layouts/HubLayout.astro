@@ -1,6 +1,6 @@
 ---
 import '~/styles/global.css';
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
 import HubSidebar from '~/components/HubSidebar.astro';
 import type { JsonLd } from '~/lib/seo';
 import { BASE_PATH, HUB, ORIGIN, listingRoute, route } from '~/lib/site';
@@ -46,7 +46,8 @@ const guide = {
   siteUrl={ORIGIN}
   jsonLd={jsonLd}
   noindex={noindex}
-  name="Oriz Family"
+  name="Oriz"
+  footer={{ name: "Oriz Family", blurb: HUB.tagline, home: { label: 'Oriz home', href: 'https://oriz.in/' }, legal: [{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }], license: 'MIT', sourceHref: 'https://github.com/chirag127', copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under ` }}
   homeHref={home}
   badge="FAM"
   section="Family"
