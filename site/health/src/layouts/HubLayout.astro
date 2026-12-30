@@ -18,7 +18,7 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description = SITE_TAGLINE, jsonLd = [], crumbs = [], toc = [], noindex = false } = Astro.props;
-const more = [...moreLinks, { label: 'Privacy policy', href: PRIVACY_URL }];
+const more = [...moreLinks, { label: 'Privacy policy', href: PRIVACY_URL }, { label: 'Third-party software notices', href: hubHref('/THIRD_PARTY_NOTICES.txt') }];
 const guide = {
   summary: Astro.props.summary,
   checklist: Astro.props.checklist,
@@ -47,7 +47,7 @@ const guide = {
   topicsTitle="Health topics"
   topics={categoryLinks}
   more={more}
-  credit="In a crisis in India, call 112 or Tele-MANAS 14416."
+  credit="In a crisis in India, call 112 or Tele-MANAS 14416. Checklist progress is stored in this browser across visits. Uncheck items to reset them, or clear this site's browser data to remove it."
   {...guide}
 >
   <link slot="head" rel="icon" type="image/svg+xml" href={hubHref('/favicon.svg')} />

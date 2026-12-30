@@ -30,6 +30,7 @@ const half = Math.ceil(topics.length / 2);
 const more = [
   { label: 'All blogs', href: 'https://oriz.in/blog/' },
   { label: 'Free tools', href: 'https://oriz.in/tools/' },
+  { label: 'Third-party software notices', href: `${BASE_PATH}/THIRD_PARTY_NOTICES.txt` },
   { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-family' },
 ];
 const guide = {
@@ -58,7 +59,7 @@ const guide = {
   topicsTitle="More topics"
   topics={topics.slice(half)}
   more={more}
-  credit="General information, not legal, tax, medical or financial advice."
+  credit="General information, not legal, tax, medical or financial advice. Checklist progress is stored in this browser across visits. Uncheck items to reset them, or clear this site's browser data to remove it."
   {...guide}
 >
   <Fragment slot="head">

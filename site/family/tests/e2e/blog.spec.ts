@@ -69,3 +69,39 @@ test('sensitive post renders no ad slot', async ({ page }) => {
   await page.goto('/blog/family/dating-matrimonial-safety-india/');
   await expect(page.locator('[data-oriz-ad-slot]')).toHaveCount(0);
 });
+
+test('theme defaults to light and retains explicit dark and system choices', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/blog/family/');
+  const root = page.locator('html');
+  const themeColor = page.locator('meta[name="theme-color"]');
+  const themeMenu = page.locator('summary[aria-label="Theme"]');
+  const status = page.locator('[data-oriz-theme-status]');
+
+  await expect(page.locator('[data-theme-choice="light"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(root).not.toHaveClass(/\bdark\b/);
+  await expect(themeColor).toHaveAttribute('content', '#f7f5f0');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+
+  await themeMenu.click();
+  await page.locator('[data-theme-choice="dark"]').click();
+  await expect(status).toHaveText('Theme preference saved.');
+  await expect(root).toHaveClass(/\bdark\b/);
+  await expect(themeColor).toHaveAttribute('content', '#111820');
+  await page.reload();
+  await expect(page.locator('[data-theme-choice="dark"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(root).toHaveClass(/\bdark\b/);
+
+  await themeMenu.click();
+  await page.locator('[data-theme-choice="system"]').click();
+  await expect(status).toHaveText('Theme preference saved.');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('system');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(root).not.toHaveClass(/\bdark\b/);
+  await expect(themeColor).toHaveAttribute('content', '#f7f5f0');
+  await page.goto('/blog/family/family-money-paperwork-india/');
+  await expect(page.locator('[data-theme-choice="system"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(root).toHaveClass(/\bdark\b/);
+  await expect(themeColor).toHaveAttribute('content', '#111820');
+});
